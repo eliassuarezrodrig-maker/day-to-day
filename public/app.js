@@ -2,7 +2,7 @@
   "use strict";
   const cfg = window.NEWS_CONFIG || {};
   const $ = (s) => document.querySelector(s);
-  const SAVED_KEY = "aldia-en-saved";
+  const SAVED_KEY = "daytoday-saved";
   const LOCAL = /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || location.protocol === "file:";
 
   let data = null;

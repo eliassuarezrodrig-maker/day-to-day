@@ -1,4 +1,4 @@
-# AlDía · English Edition
+# Day to Day
 
 Web personal con noticias de periódicos ingleses (BBC, The Guardian, Sky News, The Independent, Financial Times, The Economist, This is Money, City A.M.), actualizada cada 30 minutos.
 
