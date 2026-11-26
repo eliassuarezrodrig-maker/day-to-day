@@ -2,7 +2,7 @@
   "categories": [
     {
       "id": "top",
-      "name": "Portada",
+      "name": "Front Page",
       "feeds": [
         { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/rss.xml" },
         { "source": "The Guardian", "url": "https://www.theguardian.com/uk/rss" },
@@ -12,7 +12,7 @@
     },
     {
       "id": "economy",
-      "name": "Economía global",
+      "name": "Global Economy",
       "feeds": [
         { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/business/rss.xml" },
         { "source": "The Guardian", "url": "https://www.theguardian.com/business/economics/rss" },
@@ -25,7 +25,7 @@
     },
     {
       "id": "markets",
-      "name": "Inversiones y mercados",
+      "name": "Markets & Investing",
       "feeds": [
         { "source": "Financial Times", "url": "https://www.ft.com/markets?format=rss" },
         { "source": "The Guardian", "url": "https://www.theguardian.com/business/stock-markets/rss" },
@@ -36,7 +36,7 @@
     },
     {
       "id": "world",
-      "name": "Internacional",
+      "name": "World",
       "feeds": [
         { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
         { "source": "The Guardian", "url": "https://www.theguardian.com/world/rss" },
@@ -58,7 +58,7 @@
     },
     {
       "id": "sport",
-      "name": "Deportes",
+      "name": "Sport",
       "feeds": [
         { "source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/rss.xml" },
         { "source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/football/rss.xml" },
@@ -72,7 +72,7 @@
     },
     {
       "id": "tech",
-      "name": "Tecnología",
+      "name": "Technology",
       "feeds": [
         { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml" },
         { "source": "The Guardian", "url": "https://www.theguardian.com/uk/technology/rss" },
@@ -81,7 +81,7 @@
     },
     {
       "id": "politics",
-      "name": "Política UK",
+      "name": "UK Politics",
       "feeds": [
         { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/politics/rss.xml" },
         { "source": "The Guardian", "url": "https://www.theguardian.com/politics/rss" },
@@ -90,7 +90,7 @@
     },
     {
       "id": "science",
-      "name": "Ciencia y clima",
+      "name": "Science & Climate",
       "feeds": [
         { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml" },
         { "source": "The Guardian", "url": "https://www.theguardian.com/environment/rss" },

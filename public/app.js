@@ -6,7 +6,7 @@
   const LOCAL = /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || location.protocol === "file:";
 
   let data = null;
-  let view = "principal";
+  let view = "top";
   let topic = null;
   let source = null;
   let query = "";
@@ -25,11 +25,11 @@
 
   // ---------- Utilidades ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const rtf = new Intl.RelativeTimeFormat("es", { numeric: "auto" });
+  const rtf = new Intl.RelativeTimeFormat("en-GB", { numeric: "auto" });
   function ago(iso) {
     if (!iso) return "";
     const min = Math.round((Date.now() - new Date(iso)) / 60000);
-    if (min < 1) return "ahora";
+    if (min < 1) return "just now";
     if (min < 60) return rtf.format(-min, "minute");
     const h = Math.round(min / 60);
     if (h < 24) return rtf.format(-h, "hour");
@@ -51,8 +51,8 @@
 
   function card(item, kind, i) {
     const s = isSaved(item.link);
-    const cov = item.coverage > 1 ? `<span class="cov" title="Periódicos que cuentan esta historia">${item.coverage} periódicos</span>` : "";
-    const tag = view !== "temas" && item.category ? `<span class="cat">${esc(catName(item.category))}</span>` : "";
+    const cov = item.coverage > 1 ? `<span class="cov" title="Newspapers covering this story">${item.coverage} papers</span>` : "";
+    const tag = view !== "topics" && item.category ? `<span class="cat">${esc(catName(item.category))}</span>` : "";
     return `
       <article class="card ${kind}" data-i="${i}">
         ${kind !== "row" ? picture(item, kind === "lead" ? 960 : 480, kind === "lead") : ""}
@@ -61,9 +61,9 @@
           <h2><a href="${esc(item.link)}" target="_blank" rel="noopener">${esc(item.title)}</a></h2>
           ${item.summary ? `<p class="sum">${esc(item.summary)}</p>` : ""}
           <div class="actions">
-            <a class="read" href="${esc(item.link)}" target="_blank" rel="noopener">Leer en ${esc(domain(item.link))} <span aria-hidden="true">↗</span></a>
-            <button class="save" type="button" aria-pressed="${s}" aria-label="${s ? "Quitar de guardados" : "Guardar"}">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>${s ? "Guardada" : "Guardar"}
+            <a class="read" href="${esc(item.link)}" target="_blank" rel="noopener">Read on ${esc(domain(item.link))} <span aria-hidden="true">↗</span></a>
+            <button class="save" type="button" aria-pressed="${s}" aria-label="${s ? "Remove from saved" : "Save"}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>${s ? "Saved" : "Save"}
             </button>
           </div>
         </div>
@@ -74,26 +74,26 @@
   // ---------- Pintar ----------
   let current = [];
   function itemsForView() {
-    if (view === "guardados") return saved;
-    if (view === "temas") return data.categories.find((c) => c.id === topic)?.items || [];
+    if (view === "saved") return saved;
+    if (view === "topics") return data.categories.find((c) => c.id === topic)?.items || [];
     return data.principal || [];
   }
 
   function render() {
     document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-current", t.dataset.view === view ? "page" : "false"));
     const topics = $("#topics");
-    topics.hidden = view !== "temas";
-    if (view === "temas" && data) {
+    topics.hidden = view !== "topics";
+    if (view === "topics" && data) {
       topics.innerHTML = data.categories.map((c) =>
         `<button class="topic" type="button" data-topic="${c.id}" aria-pressed="${c.id === topic}">${esc(c.name)}</button>`).join("");
     }
-    if (!data && view !== "guardados") return;
+    if (!data && view !== "saved") return;
 
     let items = itemsForView();
     const sources = [...new Set(items.map((n) => n.source))].sort();
     if (source && !sources.includes(source)) source = null;
     $("#sources").innerHTML = sources.length > 1
-      ? [`<button class="chip" type="button" data-source="" aria-pressed="${!source}">Todos</button>`,
+      ? [`<button class="chip" type="button" data-source="" aria-pressed="${!source}">All</button>`,
          ...sources.map((s) => `<button class="chip" type="button" data-source="${esc(s)}" aria-pressed="${s === source}">${esc(s)}</button>`)].join("")
       : "";
 
@@ -108,14 +108,14 @@
     if (!items.length) {
       $("#feed").innerHTML = "";
       empty.hidden = false;
-      empty.textContent = view === "guardados" && !saved.length
-        ? "Aún no has guardado ninguna noticia. Pulsa «Guardar» en cualquier noticia para tenerla aquí."
-        : "No hay noticias que coincidan.";
+      empty.textContent = view === "saved" && !saved.length
+        ? "You haven't saved any stories yet. Tap “Save” on any story to keep it here."
+        : "No stories match your search.";
       return;
     }
     empty.hidden = true;
 
-    if (view === "guardados") {
+    if (view === "saved") {
       $("#feed").innerHTML = `<div class="list">${items.map((n, i) => card(n, "row", i)).join("")}</div>`;
     } else {
       // La más importante arriba, luego cuatro destacadas y el resto en lista, por orden de importancia.
@@ -140,15 +140,15 @@
     if (!btn) return;
     const item = current[+btn.closest(".card").dataset.i];
     toggleSave(item);
-    if (view === "guardados") return render();
+    if (view === "saved") return render();
     const s = isSaved(item.link);
     btn.setAttribute("aria-pressed", s);
-    btn.setAttribute("aria-label", s ? "Quitar de guardados" : "Guardar");
-    btn.lastChild.textContent = s ? "Guardada" : "Guardar";
+    btn.setAttribute("aria-label", s ? "Remove from saved" : "Save");
+    btn.lastChild.textContent = s ? "Saved" : "Save";
   });
   $("#topics").addEventListener("click", (e) => {
     const b = e.target.closest(".topic");
-    if (b) location.hash = `temas/${b.dataset.topic}`;
+    if (b) location.hash = `topics/${b.dataset.topic}`;
   });
   $("#sources").addEventListener("click", (e) => {
     const b = e.target.closest(".chip");
@@ -160,8 +160,8 @@
 
   function route() {
     const [v, t] = location.hash.replace(/^#/, "").split("/");
-    view = ["principal", "temas", "guardados"].includes(v) ? v : "principal";
-    if (view === "temas") topic = t || topic || data?.categories[0]?.id || null;
+    view = ["top", "topics", "saved"].includes(v) ? v : "top";
+    if (view === "topics") topic = t || topic || data?.categories[0]?.id || null;
     source = null;
     render();
     window.scrollTo({ top: 0 });
@@ -180,18 +180,18 @@
       try { fresh = await getJson(url); break; } catch {}
     }
     if (!fresh) {
-      if (!data) $("#updated").textContent = "No se han podido cargar las noticias. Reintentando…";
+      if (!data) $("#updated").textContent = "Couldn't load the news. Retrying…";
       return;
     }
     if (data && fresh.updatedAt === data.updatedAt) return showUpdated();
     data = fresh;
-    if (view === "temas" && !topic) topic = data.categories[0]?.id;
+    if (view === "topics" && !topic) topic = data.categories[0]?.id;
     showUpdated();
     render();
   }
   function showUpdated() {
     const d = new Date(data.updatedAt);
-    $("#updated").innerHTML = `Actualizado <b>${esc(ago(data.updatedAt))}</b> · ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}`;
+    $("#updated").innerHTML = `Updated <b>${esc(ago(data.updatedAt))}</b> · ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
   }
 
   updateSavedCount();
