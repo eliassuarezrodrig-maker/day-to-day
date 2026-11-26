@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlDía · English Edition</title>
+  <meta name="description" content="Noticias de periódicos ingleses, actualizadas cada 30 minutos.">
+  <meta name="theme-color" content="#0f1720">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇬🇧</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <div>
+        <h1 class="brand">AlDía <span>English Edition</span></h1>
+        <p class="tagline" id="updated">Cargando noticias…</p>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar en las noticias" autocomplete="off">
+      </label>
+    </div>
+    <nav class="tabs wrap" aria-label="Menú">
+      <a class="tab" href="#principal" data-view="principal">Principal</a>
+      <a class="tab" href="#temas" data-view="temas">Temas</a>
+      <a class="tab" href="#guardados" data-view="guardados">Guardados <span class="n" id="savedCount"></span></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="topics" id="topics" aria-label="Temas" hidden></div>
+    <div class="sources" id="sources" aria-label="Periódicos"></div>
+    <div id="feed" aria-live="polite"></div>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <footer class="wrap foot">
+    Titulares y enlaces de BBC, The Guardian, Sky News, The Independent, Financial Times, The Economist, This is Money y City A.M. Cada noticia enlaza a su periódico original.
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

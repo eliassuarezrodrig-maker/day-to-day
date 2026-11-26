@@ -1,0 +1,31 @@
+# La web es estática: Netlify solo publica la carpeta "public".
+# Las noticias NO se publican con Netlify: una GitHub Action las guarda cada 30 minutos
+# en la rama "data" y la web las lee directamente de ahí. Así no se gasta un deploy
+# de Netlify cada media hora (en el plan gratuito serían demasiados).
+[build]
+  publish = "public"
+  command = "node scripts/write-config.mjs"
+
+# CDN de imágenes de Netlify: reduce las fotos de los periódicos al tamaño justo y las sirve en WebP/AVIF.
+[images]
+  remote_images = [
+    "https://ichef\\.bbci\\.co\\.uk/.*",
+    "https://i\\.guim\\.co\\.uk/.*",
+    "https://e[0-9]\\.365dm\\.com/.*",
+    "https://static\\.independent\\.co\\.uk/.*",
+    "https://(www|images)\\.ft\\.com/.*",
+    "https://(www|images)\\.economist\\.com/.*",
+    "https://i\\.dailymail\\.co\\.uk/.*",
+    "https://(www\\.)?cityam\\.com/.*",
+  ]
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/config.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

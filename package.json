@@ -1,0 +1,15 @@
+{
+  "name": "aldia-english-edition",
+  "version": "1.0.0",
+  "description": "Noticias de periódicos ingleses actualizadas cada 30 minutos",
+  "scripts": {
+    "fetch": "node scripts/fetch-news.mjs",
+    "test": "node --test test/*.mjs",
+    "start": "npx --yes serve@14.2.4 public"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.0"
+  },
+  "private": true,
+  "type": "module"
+}

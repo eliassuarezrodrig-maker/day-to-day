@@ -1,0 +1,101 @@
+{
+  "categories": [
+    {
+      "id": "top",
+      "name": "Portada",
+      "feeds": [
+        { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/rss.xml" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/uk/rss" },
+        { "source": "Sky News", "url": "https://feeds.skynews.com/feeds/rss/home.xml" },
+        { "source": "The Independent", "url": "https://www.independent.co.uk/news/uk/rss" }
+      ]
+    },
+    {
+      "id": "economy",
+      "name": "Economía global",
+      "feeds": [
+        { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/business/rss.xml" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/business/economics/rss" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/uk/business/rss" },
+        { "source": "Financial Times", "url": "https://www.ft.com/global-economy?format=rss" },
+        { "source": "The Economist", "url": "https://www.economist.com/finance-and-economics/rss.xml" },
+        { "source": "Sky News", "url": "https://feeds.skynews.com/feeds/rss/business.xml" },
+        { "source": "The Independent", "url": "https://www.independent.co.uk/news/business/rss" }
+      ]
+    },
+    {
+      "id": "markets",
+      "name": "Inversiones y mercados",
+      "feeds": [
+        { "source": "Financial Times", "url": "https://www.ft.com/markets?format=rss" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/business/stock-markets/rss" },
+        { "source": "This is Money", "url": "https://www.thisismoney.co.uk/money/investing/index.rss" },
+        { "source": "This is Money", "url": "https://www.thisismoney.co.uk/money/markets/index.rss" },
+        { "source": "City A.M.", "url": "https://www.cityam.com/feed/" }
+      ]
+    },
+    {
+      "id": "world",
+      "name": "Internacional",
+      "feeds": [
+        { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/world/rss" },
+        { "source": "Sky News", "url": "https://feeds.skynews.com/feeds/rss/world.xml" },
+        { "source": "The Independent", "url": "https://www.independent.co.uk/news/world/rss" },
+        { "source": "Financial Times", "url": "https://www.ft.com/world?format=rss" },
+        { "source": "The Economist", "url": "https://www.economist.com/international/rss.xml" }
+      ]
+    },
+    {
+      "id": "premier",
+      "name": "Premier League",
+      "feeds": [
+        { "source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/football/premierleague/rss" },
+        { "source": "Sky Sports", "url": "https://www.skysports.com/rss/11661" },
+        { "source": "The Independent", "url": "https://www.independent.co.uk/sport/football/premier-league/rss" }
+      ]
+    },
+    {
+      "id": "sport",
+      "name": "Deportes",
+      "feeds": [
+        { "source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/rss.xml" },
+        { "source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/football/rss.xml" },
+        { "source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/rugby-union/rss.xml" },
+        { "source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/cricket/rss.xml" },
+        { "source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/formula1/rss.xml" },
+        { "source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/tennis/rss.xml" },
+        { "source": "Sky Sports", "url": "https://www.skysports.com/rss/12040" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/uk/sport/rss" }
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "Tecnología",
+      "feeds": [
+        { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/uk/technology/rss" },
+        { "source": "Sky News", "url": "https://feeds.skynews.com/feeds/rss/technology.xml" }
+      ]
+    },
+    {
+      "id": "politics",
+      "name": "Política UK",
+      "feeds": [
+        { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/politics/rss.xml" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/politics/rss" },
+        { "source": "Sky News", "url": "https://feeds.skynews.com/feeds/rss/politics.xml" }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Ciencia y clima",
+      "feeds": [
+        { "source": "BBC News", "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/environment/rss" },
+        { "source": "The Guardian", "url": "https://www.theguardian.com/science/rss" }
+      ]
+    }
+  ]
+}
