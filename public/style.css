@@ -133,9 +133,17 @@ a { color: inherit; }
   .card.lead img { min-height: 0; aspect-ratio: 16 / 9; }
   .card.lead .body { padding: 16px; }
   .card.lead h2 { font-size: 24px; }
-  .grid { grid-template-columns: 1fr; }
-  .card.row img { width: 104px; }
-  .card.row .sum { -webkit-line-clamp: 2; }
+  /* Móvil: una destacada grande y el resto en filas compactas con la foto a un lado */
+  .grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+  .card.tile, .card.row { display: flex; flex-direction: row-reverse; align-items: stretch; }
+  .card.row { flex-direction: row; }
+  .card.tile img, .card.row img { width: 92px; height: 92px; min-height: 0; aspect-ratio: 1; flex: none; border-radius: 8px; margin: 12px 12px 12px 0; }
+  .card.tile .body, .card.row .body { padding: 12px 14px; gap: 6px; }
+  .card.tile h2, .card.row h2 { font-size: 16px; }
+  .card.tile .sum, .card.row .sum { font-size: 13.5px; -webkit-line-clamp: 2; }
+  .card.tile .meta .cat, .card.row .meta .cat { display: none; }
+  .read { font-size: 12.5px; }
+  .save { font-size: 12.5px; }
 }
 
 .empty { text-align: center; color: var(--muted); padding: 48px 0; }
