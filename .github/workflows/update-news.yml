@@ -2,7 +2,7 @@ name: Actualizar noticias
 
 on:
   schedule:
-    - cron: "7,37 * * * *"   # cada 30 minutos, en los minutos 7 y 37 (GitHub va saturado en punto y a y media)
+    - cron: "23 */4 * * *"   # cada 4 horas (GitHub puede retrasarla o saltarse alguna)
   workflow_dispatch: {}       # botón "Run workflow" para lanzarlo a mano
   push:
     branches: [main]
